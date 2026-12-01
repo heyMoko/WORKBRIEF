@@ -108,7 +108,6 @@ export default function Home() {
 
   useEffect(() => {
     if (user) refreshDocuments();
-    else setStoredDocuments([]);
   }, [user]);
 
   async function submitAuth(event: FormEvent<HTMLFormElement>) {
@@ -131,7 +130,7 @@ export default function Home() {
     finally { setAuthLoading(false); }
   }
 
-  function logout() { sessionStorage.removeItem("workbrief_access_token"); setUser(null); setDocumentSearch(null); setDocumentAnswer(null); setAgentAnswer(null); setAgentHistory(null); setUsageHistory(null); setReport(null); setDraft(""); setDocumentId(null); setDocumentIndex(null); setDocumentStatus(""); }
+  function logout() { sessionStorage.removeItem("workbrief_access_token"); setUser(null); setStoredDocuments([]); setDocumentSearch(null); setDocumentAnswer(null); setAgentAnswer(null); setAgentHistory(null); setUsageHistory(null); setReport(null); setDraft(""); setDocumentId(null); setDocumentIndex(null); setDocumentStatus(""); }
 
   async function refreshUsageHistory() {
     try {

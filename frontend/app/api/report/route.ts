@@ -1,3 +1,5 @@
+import { backendUrl } from "@/lib/backend";
+
 export async function POST(request: Request) {
   const form = await request.formData();
   const file = form.get("file");
@@ -10,7 +12,7 @@ export async function POST(request: Request) {
   try {
     const ai = new URL(request.url).searchParams.has("ai");
     const endpoint = ai ? "/report/upload/ai" : "/report/upload";
-    const response = await fetch(`http://127.0.0.1:8000${endpoint}`, {
+    const response = await fetch(backendUrl(endpoint), {
       method: "POST",
       headers: { Authorization: request.headers.get("authorization") ?? "" },
       body: forwarded,
@@ -28,7 +30,7 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   try {
-    const response = await fetch("http://127.0.0.1:8000/report/usage", { headers: { Authorization: request.headers.get("authorization") ?? "" }, cache: "no-store" });
+    const response = await fetch(backendUrl("/report/usage"), { headers: { Authorization: request.headers.get("authorization") ?? "" }, cache: "no-store" });
     const result = await response.json();
     return Response.json(result, { status: response.status });
   } catch {

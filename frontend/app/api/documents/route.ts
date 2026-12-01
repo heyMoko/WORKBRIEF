@@ -1,6 +1,8 @@
+import { backendUrl } from "@/lib/backend";
+
 export async function GET(request: Request) {
   try {
-    const response = await fetch("http://127.0.0.1:8000/documents", {
+    const response = await fetch(backendUrl("/documents"), {
       headers: { Authorization: request.headers.get("authorization") ?? "" },
       cache: "no-store",
     });

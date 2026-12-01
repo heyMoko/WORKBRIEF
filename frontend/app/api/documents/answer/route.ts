@@ -1,7 +1,9 @@
+import { backendUrl } from "@/lib/backend";
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const response = await fetch("http://127.0.0.1:8000/documents/answer", {
+    const response = await fetch(backendUrl("/documents/answer"), {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: request.headers.get("authorization") ?? "" },
       body: JSON.stringify(body),

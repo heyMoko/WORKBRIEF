@@ -1,3 +1,5 @@
+import { backendUrl } from "@/lib/backend";
+
 export async function POST(request: Request) {
   const form = await request.formData();
   const file = form.get("file");
@@ -8,7 +10,7 @@ export async function POST(request: Request) {
   const forwarded = new FormData();
   forwarded.append("file", file, file.name);
   try {
-    const response = await fetch("http://127.0.0.1:8000/documents/upload", {
+    const response = await fetch(backendUrl("/documents/upload"), {
       method: "POST",
       headers: { Authorization: request.headers.get("authorization") ?? "" },
       body: forwarded,
